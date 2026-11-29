@@ -59,12 +59,11 @@ html[lang] .page-results .industry-six-rows .industry-card .industry-meta{
     margin-top:0!important;
     align-self:start;
   }
-  @media(max-width:768px){
-    html[lang="en"] .page-results .industry-six-rows .industry-card{
-      grid-row:span 4;
-    }
-    html[lang="en"] .page-results .industry-six-rows .industry-card-body{
-      grid-row:span 3;
-    }
+  /* English cards omit Applications and Cooperation at every viewport. */
+  html[lang="en"] .page-results .industry-six-rows .industry-card{
+    grid-row:span 4;
+  }
+  html[lang="en"] .page-results .industry-six-rows .industry-card-body{
+    grid-row:span 3;
   }
 }

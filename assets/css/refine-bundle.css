@@ -1901,15 +1901,16 @@ main:is(.page-home,.page-about,.page-research,.page-people,.page-results,.page-j
   .page-results>.results-achievements{padding-bottom:48px}
   .page-results>.results-industry{padding-top:40px;padding-bottom:48px!important}
   .page-results>.results-publications{padding-top:40px!important}
+  /* Preserve the original first-row native aspect-ratio composition.
+     Only the two second-row stories use the new equal half-width layout. */
   .page-home .home-achievement-stories{
-    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;
-    max-width:none;margin-inline:0;align-items:stretch;
+    display:flex;flex-wrap:wrap;gap:20px;
+    max-width:none;margin-inline:0;align-items:flex-start;
   }
-  .page-home .home-achievement-stories>.home-achievement-story{grid-column:span 2;display:flex;min-width:0}
-  .page-home .home-achievement-stories>.home-achievement-story:nth-child(n+4){grid-column:span 3}
-  .page-home .home-achievement-story>a{display:flex;flex-direction:column;width:100%}
-  .page-home .home-achievement-story img{width:100%!important;height:auto!important;aspect-ratio:16/9!important;object-fit:contain!important;background:var(--soft)}
-  .page-home .home-achievement-story figcaption{flex:1;min-height:0}
+  .page-home .home-achievement-stories>.home-achievement-story:nth-child(n+4){flex:0 0 calc((100% - 20px)/2);min-width:0}
+  .page-home .home-achievement-story:nth-child(n+4)>a{display:flex;flex-direction:column;width:100%}
+  .page-home .home-achievement-story:nth-child(n+4) img{width:100%!important;height:auto!important;aspect-ratio:16/9!important;object-fit:contain!important;background:var(--soft)}
+  .page-home .home-achievement-story:nth-child(n+4) figcaption{flex:1;min-height:0}
 }
 
 /* Resolve legacy desktop section-specific overrides at their actual specificity. */
