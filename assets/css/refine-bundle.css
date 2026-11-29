@@ -1931,5 +1931,11 @@ main:is(.page-home,.page-about,.page-research,.page-people,.page-results,.page-j
   main.page-results .results-industry>.industry-all>.container{max-width:1113px}
 }
 
-/* Homepage overview: a restrained institutional red accent on figures only. */
-.page-home>#overview .metric>strong{color:#BC2530}
+/* Homepage overview: restrained blue-gray figures only. */
+.page-home>#overview .metric>strong{color:#425B76}
+
+/* Desktop homepage achievements: widen the complete band canvas by 5%.
+   Retain the specially designed first-row proportions and two equal second-row items. */
+@media(min-width:769px){
+  main.page-home>.home-hero~.section.home-achievements:has(.home-achievement-stories)>.container{max-width:1113px}
+}
