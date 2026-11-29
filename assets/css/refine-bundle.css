@@ -1843,13 +1843,14 @@ html[lang="en"] .page-results .industry-six-rows .industry-card-body .industry-s
 .page-home>.home-news .results-news{margin-top:0}
 .page-home>.home-news{background:var(--soft)}
 
-.page-home>.home-news+.section.soft{background:#fff;padding-top:60px}
-.page-home>.home-news+.section+.section{background:var(--soft)}
+.page-home>.home-news+#overview.section.soft{background:#fff;padding-top:60px}
+.page-home>#overview+.section{background:var(--soft)}
+.page-home>#overview+.section+.section{background:#fff}
 .page-home>.home-achievements.section.soft{background:#fff}
 @media(max-width:768px){
   .page-home>.home-hero{min-height:calc(92svh - 60px);padding:94px 0 48px}
   .page-home>.home-hero .hero-grid{min-height:0;align-content:center}
-  .page-home>.home-news+.section.soft{padding-top:32px}
+  .page-home>.home-news+#overview.section.soft{padding-top:32px}
 }
 
 /* Desktop homepage news follows the hero reading rail; keep its background full-bleed. */
