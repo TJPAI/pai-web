@@ -1922,3 +1922,14 @@ main:is(.page-home,.page-about,.page-research,.page-people,.page-results,.page-j
   main.page-research>.research-direction>.container,
   main.page-results>:is(.results-achievements,.results-publications)>.container{max-width:900px;margin-left:max(24px,calc((100% - 1060px)/2));margin-right:auto}
 }
+
+/* Desktop industry cards: an intentional 5% wider photo/card canvas, while
+   the numbered introduction keeps the standard page rail. No mobile changes. */
+@media(min-width:769px){
+  main.page-results .results-industry .results-industry-heading{grid-template-columns:minmax(0,1fr)}
+  main.page-results .results-industry .results-industry-heading .highlight p{max-width:none}
+  main.page-results .results-industry>.industry-all>.container{max-width:1113px}
+}
+
+/* Homepage overview: a restrained institutional red accent on figures only. */
+.page-home>#overview .metric>strong{color:#BC2530}
