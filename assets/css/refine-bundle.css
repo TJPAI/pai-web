@@ -1866,3 +1866,58 @@ main:is(.page-home,.page-about,.page-research,.page-people,.page-results,.page-j
 /* Confidential results: preserve the standard card layout without exposing details. */
 .page-results .industry-six-rows .industry-card .industry-confidential{display:flex;align-items:flex-start;gap:6px;color:#96713B;margin:0 0 6px;line-height:1.58;overflow-wrap:anywhere}
 .page-results .industry-six-rows .industry-confidential svg{flex:0 0 14px;margin-top:2px}
+
+
+/* Desktop-only editorial canvas. Keep mobile, navigation and footer untouched. */
+@media(min-width:769px){
+  main:is(.page-home,.page-about,.page-research,.page-people,.page-results,.page-join,.page-contact){
+    --desktop-main:1060px;
+  }
+  main:is(.page-home,.page-about,.page-research,.page-people,.page-results,.page-join,.page-contact)>:is(section,.results-industry)>.container,
+  .page-results .results-industry>.industry-all>.container{
+    max-width:1060px;
+    margin-inline:auto;
+  }
+  .page-about>.content-section>.container.prose{
+    max-width:820px;
+    margin-left:max(24px,calc((100% - 1060px)/2));
+    margin-right:auto;
+  }
+  .page-research>.research-direction>.container,
+  .page-results>:is(.results-achievements,.results-publications)>.container{
+    max-width:900px;
+    margin-left:max(24px,calc((100% - 1060px)/2));
+    margin-right:auto;
+  }
+  .page-home>.section{padding-top:76px;padding-bottom:76px}
+  .page-home>.home-news+#overview.section.soft{padding-top:60px;padding-bottom:64px}
+  .page-home>.home-media-section{padding-top:72px;padding-bottom:72px}
+  .page-home>.join{padding:80px 0}
+  .page-research>.research-direction{padding:64px 0}
+  .page-research>.research-direction:not(:last-child){padding-bottom:64px!important}
+  .page-results>.results-achievements,
+  .page-join>.join-opportunities,
+  .page-contact>.content-section{padding-top:40px!important}
+  .page-results>.results-achievements{padding-bottom:48px}
+  .page-results>.results-industry{padding-top:40px;padding-bottom:48px!important}
+  .page-results>.results-publications{padding-top:40px!important}
+  .page-home .home-achievement-stories{
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;
+    max-width:none;margin-inline:0;align-items:stretch;
+  }
+  .page-home .home-achievement-stories>.home-achievement-story{grid-column:span 2;display:flex;min-width:0}
+  .page-home .home-achievement-stories>.home-achievement-story:nth-child(n+4){grid-column:span 3}
+  .page-home .home-achievement-story>a{display:flex;flex-direction:column;width:100%}
+  .page-home .home-achievement-story img{width:100%!important;height:auto!important;aspect-ratio:16/9!important;object-fit:contain!important;background:var(--soft)}
+  .page-home .home-achievement-story figcaption{flex:1;min-height:0}
+}
+
+/* Resolve legacy desktop section-specific overrides at their actual specificity. */
+@media(min-width:769px){
+  main.page-home>.section>.container,
+  main.page-home>.home-hero~.section:has(:is(.numbers,.challenge-grid,.research-grid,.home-achievement-stories,.partner-grid))>.container{max-width:1060px;margin-inline:auto}
+  main.page-home>.home-hero~.section:has(:is(.challenge-grid,.research-grid,.home-achievement-stories,.partner-grid)){padding-block:76px}
+  main.page-home>.home-news+#overview.section.soft{padding-block:60px 64px}
+  main.page-research>.research-direction>.container,
+  main.page-results>:is(.results-achievements,.results-publications)>.container{max-width:900px;margin-left:max(24px,calc((100% - 1060px)/2));margin-right:auto}
+}
