@@ -1934,8 +1934,9 @@ main:is(.page-home,.page-about,.page-research,.page-people,.page-results,.page-j
 /* Homepage overview: restrained blue-gray figures only. */
 .page-home>#overview .metric>strong{color:#425B76}
 
-/* Desktop homepage achievements: widen the complete band canvas by 5%.
+/* Desktop homepage achievements: widen only the stories, not the heading or its eyebrow.
    Retain the specially designed first-row proportions and two equal second-row items. */
 @media(min-width:769px){
   main.page-home>.home-hero~.section.home-achievements:has(.home-achievement-stories)>.container{max-width:1113px}
+  main.page-home>.home-achievements>.container>.section-head{max-width:1060px;margin-inline:auto}
 }
