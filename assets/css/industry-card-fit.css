@@ -68,18 +68,21 @@ html[lang] .page-results .industry-six-rows .industry-card .industry-meta{
   }
 }
 
-/* NDA notices share the normal summary row and typography, retaining the lock and color. */
+
+/* One typography system for all industry summaries, including NDA notices. */
+html[lang] .page-results .industry-six-rows .industry-card .industry-summary{
+  line-height:1.5!important;
+  margin:0 0 5px!important;
+  align-self:stretch;
+}
 html[lang] .page-results .industry-six-rows .industry-card .industry-summary.industry-confidential{
-  display:flex!important;
-  align-items:flex-start;
-  gap:6px;
-  min-width:0;
-  margin-bottom:4px!important;
+  display:block!important;
+  color:#96713B;
 }
-html[lang="en"] .page-results .industry-six-rows .industry-card .industry-summary.industry-confidential{margin-bottom:2px!important}
-@media(max-width:768px){
-  html[lang] .page-results .industry-six-rows .industry-card .industry-summary.industry-confidential{line-height:1.48!important}
+html[lang] .page-results .industry-six-rows .industry-card .industry-summary.industry-confidential svg{
+  display:inline-block;
+  width:14px;height:14px;
+  margin:0 4px 0 0;
+  vertical-align:-2px;
 }
-@supports (grid-template-rows: subgrid){
-  html[lang] .page-results .industry-six-rows .industry-card .industry-summary{align-self:stretch;height:auto!important}
-}
+html[lang="en"] .page-results .industry-six-rows .industry-card .industry-summary{margin:0 0 2px!important}
